@@ -46,8 +46,9 @@ export function ProfileForm({ endpoint, nameLabel, detailsLabel }) {
   if (!profile) {
     return error ? <p role="alert">{error}</p> : <p role="status">Loading profile…</p>;
   }
+  if (endpoint === "/api/me/profile") return <CareerProfile profile={profile} setProfile={setProfile}/>;
   return (
-    <><form onSubmit={save}>
+    <form onSubmit={save}>
       <p>
         <label>
           {nameLabel}{' '}
@@ -66,8 +67,7 @@ export function ProfileForm({ endpoint, nameLabel, detailsLabel }) {
       {message && <p role="status">{message}</p>}
       <button type="submit" disabled={saving}>Save profile</button>
     </form>
-    {endpoint === '/api/me/profile' && <CareerProfile name={profile.name}/>}
-    </>
+
   );
 }
 

@@ -36,9 +36,15 @@ The sign-in page uses Google's popup and sends the ID token to the authenticatio
 
 ## Career profile and résumé studio
 
-The job seeker saves the profile and career details separately. The profile service stores career details and a square JPEG thumbnail in the database. The demo uses temporary in-memory databases. A normal installation uses the configured database. Existing profiles do not need to be recreated.
+In **My profile**, use quick links to jump to a section and edit it independently. The completion bar counts filled profile fields. Cancel or press Escape to discard an edit. The profile service stores career details and a square JPEG thumbnail in the database. Existing profiles do not need to be recreated.
+
+Under **Certifications**, choose **Upload certificate** to upload a private PDF up to 5 MB. Each upload appears as a separate download and leaves the certification text unchanged. Only the signed-in owner can list and download their files. The service checks the filename, media type, size and PDF header and end marker. These checks do not scan for malware.
+
+Profiles serves `/api/me/profile/certificates` and its download paths. Flyway migration V3 adds certificate metadata to the profile database. Set `CERTIFICATE_STORAGE_DIR` to a persistent, writable directory outside the web root (default `./data/certificates` relative to the service). Back up the directory and database together. Use a separate temporary directory for demos with disposable databases.
 
 In **Job seeker → Studio**, use **Create résumé** for a working draft, live preview and browser Print → Save as PDF. Leaving the page discards the draft. Export before leaving. The editor and checker do not submit applications or change saved résumés.
+
+Select common skills or enter other skills. Add company names, employment dates and total years of experience, or choose Fresher or N/A. Use the same optional fields for schooling, intermediate, university and postgraduate entries. Enter your institution under **School name** and skip fields that do not apply. Use the year calendars for course dates and enter a percentage for each qualification. Ongoing work and courses support Currently employed and Currently pursuing. Add multiple projects with names, skills, durations and descriptions, and certifications with names, types and issue dates. Additional text stays alongside the structured entries in the preview, PDF and ATS draft.
 
 The ATS checker accepts pasted text, the working draft or a local PDF. Pasted text and keyword matching stay in the browser. PDF extraction uses the local Java profile service and an existing pdftotext executable. Set PDFTOTEXT_PATH to its absolute path if it is not on PATH or at the standard Git for Windows location. No cloud extraction service is used. Run the service locally for local-only processing. Without a working executable, paste text instead.
 

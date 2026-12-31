@@ -5,6 +5,7 @@ target/
 *.mv.db
 *.trace.db
 backend/data/resumes/
+**/data/certificates/
 .idea/
 frontend/.shots/
 

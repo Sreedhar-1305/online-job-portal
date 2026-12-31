@@ -1,3 +1,4 @@
+import {Details,resumeDetails} from './ResumeDetails.jsx';
 import {useState} from 'react';
 import {csrfHeaders} from '../auth/authApi.js';
 
@@ -40,22 +41,17 @@ function Findings({text,job}) {
 
 export function ResumeTools(){
   const [draft,setDraft]=useState({});
-  const [education,setEducation]=useState([{}]);
+  const [rows,setRows]=useState({Education:[{}],Experience:[{}],Projects:[{}],Certifications:[{}]});
   const [text,setText]=useState('');
   const [job,setJob]=useState('');
   const [notice,setNotice]=useState('');
   const [busy,setBusy]=useState(false);
   const [mode,setMode]=useState('');
   const location=[draft.City?.trim(),draft.State?.trim()].filter(Boolean).join(', ');
-  const degrees=education.map(entry=>[
-    entry.University?.trim(),
-    [entry.Branch?.trim(),entry.Stream?.trim()].filter(Boolean).join(' · '),
-    entry.CGPA?.trim() && 'CGPA: '+entry.CGPA.trim()
-  ].filter(Boolean).join('\n'));
   const content={
     ...draft,
     Contact:[draft.Contact?.trim(),location].filter(Boolean).join('\n'),
-    Education:[...degrees,draft.Education?.trim()].filter(Boolean).join('\n\n')
+    ...resumeDetails(draft,rows)
   };
   const included=fields.filter(key=>content[key]?.trim());
   const plain=included.map(key=>(fields.indexOf(key)>1?key+'\n':'')+content[key].trim()).join('\n\n');
@@ -91,28 +87,14 @@ export function ResumeTools(){
         <h3>Edit content</h3>
         <p className="hint">Blank fields are omitted. Word counts are suggestions.</p>
         {fields.map((key,i)=><div key={key}>
-          {key==='Education' && <>
-            {education.map((entry,index)=><fieldset className="degree" key={index}>
-              <legend>Education {index+1}</legend>
-              {['University','Branch','Stream','CGPA'].map(field=><label key={field}>{field}
-                <input value={entry[field]||''} inputMode={field==='CGPA'?'decimal':'text'}
-                  onChange={event=>setEducation(education.map((item,n)=>n===index?
-                    {...item,[field]:event.target.value}:item))}/>
-              </label>)}
-              {education.length>1 && <button type="button" aria-label={'Remove education '+(index+1)}
-                onClick={()=>setEducation(education.filter((_,n)=>n!==index))}>Remove education</button>}
-            </fieldset>)}
-            <button type="button" onClick={()=>setEducation([...education,{}])}>
-              <span aria-hidden="true">＋</span> Add education
-            </button>
-          </>}
-          <label>{key==='Education'?'Additional education details':key}
+          <Details section={key} rows={rows} setRows={setRows} draft={draft} setDraft={setDraft}/>
+          <label>{key==='Skills'?'Other skills':rows[key]?'Additional '+key.toLowerCase()+' details':key}
             {i<2?<input value={draft[key]||''} onChange={e=>setDraft({...draft,[key]:e.target.value})}/>:
             <textarea rows={key==='Experience'||key==='Projects'?4:2} value={draft[key]||''}
               aria-describedby={'words-'+key} onChange={e=>setDraft({...draft,[key]:e.target.value})}/>}
           </label>
           {suggestedWords[key] && <small className="word-guide" id={'words-'+key}>
-            {draft[key]?.match(/\S+/g)?.length || 0} words · Aim for {suggestedWords[key]} or fewer
+            {content[key]?.match(/\S+/g)?.length || 0} words · Aim for {suggestedWords[key]} or fewer
           </small>}
           {key==='Contact' && <div className="resume-location">
             {['City','State'].map(field=><label key={field}>{field}
@@ -123,7 +105,7 @@ export function ResumeTools(){
       </div>
       <div>
         <h3>Live preview</h3>
-        <article className="resume-paper" aria-label="Résumé preview">
+        <article tabIndex={0} className="resume-paper" aria-label="Résumé preview">
           {!plain && <p>Enter your details to preview your résumé.</p>}
           {included.map(key=><div key={key}>
             {fields.indexOf(key)>1 && <h4>{key}</h4>}

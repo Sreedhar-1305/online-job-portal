@@ -7,7 +7,7 @@ import { ApplicationHistory, ResumeLibrary } from '../../applications/JobSeekerA
 export function JobSeekerPortal() {
   return (
     <Dashboard title="Job Seeker Portal" sections={{profile:"Profile", resumes:"Résumés", applications:"Applications", tools:"Studio"}}>
-      <section id="profile" className="panel">
+      <section id="profile" className="seeker-profile">
         <h2>My profile</h2>
         <ProfileForm endpoint="/api/me/profile" nameLabel="Display name" detailsLabel="Professional summary" />
       </section>
