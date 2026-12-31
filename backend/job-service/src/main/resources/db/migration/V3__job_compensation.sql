@@ -1,0 +1,14 @@
+alter table job_posts add column compensation varchar(80);
+alter table job_admissions add column compensation varchar(80);
+update job_posts set compensation = '₹4–6 LPA' where owner_email = 'latest-0@example.test' and title = 'Cloud Support Associate' and description like '%Demo listing for testing only.';
+update job_posts set compensation = '₹18,000/month' where owner_email = 'latest-1@example.test' and title = 'Content Writer' and description like '%Demo listing for testing only.';
+update job_posts set compensation = '₹22,000/month' where owner_email = 'latest-2@example.test' and title = 'Data Analyst Intern' and description like '%Demo listing for testing only.';
+update job_posts set compensation = '₹9–13 LPA' where owner_email = 'latest-3@example.test' and title = 'Android Developer' and description like '%Demo listing for testing only.';
+update job_posts set compensation = '₹12–18 LPA' where owner_email = 'latest-0@example.test' and title = 'DevOps Engineer' and description like '%Demo listing for testing only.';
+update job_posts set compensation = '₹25,000/month' where owner_email = 'latest-1@example.test' and title = 'Visual Designer' and description like '%Demo listing for testing only.';
+update job_posts set compensation = '₹16–24 LPA' where owner_email = 'latest-2@example.test' and title = 'Machine Learning Engineer' and description like '%Demo listing for testing only.';
+update job_posts set compensation = '₹18,000/month' where owner_email = 'latest-3@example.test' and title = 'QA Automation Intern' and description like '%Demo listing for testing only.';
+update job_posts set compensation = '₹8–14 LPA' where owner_email = 'latest-0@example.test' and title = 'Java Backend Developer' and description like '%Demo listing for testing only.';
+update job_posts set compensation = '₹10–15 LPA' where owner_email = 'latest-2@example.test' and title = 'Python Developer' and description like '%Demo listing for testing only.';
+update job_posts set compensation = '₹7–12 LPA' where owner_email = 'latest-1@example.test' and title = 'UI/UX Designer' and description like '%Demo listing for testing only.';
+update job_posts set compensation = '₹8–13 LPA' where owner_email = 'latest-3@example.test' and title = 'React Frontend Developer' and description like '%Demo listing for testing only.';
